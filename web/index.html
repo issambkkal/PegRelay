@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PegRelay — USDT in USDC on Solana</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#112f38;font:16px/1.5 Arial,sans-serif}main{margin:auto;max-width:1320px;overflow:auto}svg{display:block;width:100%;min-width:880px;user-select:none}a{color:#00796d}[data-id],button{cursor:pointer}[data-id]:hover rect{stroke:#86aba4}[data-id=cursor]{touch-action:none;cursor:crosshair}dialog{color:inherit;max-width:min(680px,95vw);border:0;border-radius:20px;padding:24px}dialog::backdrop{background:#132932aa}button{color:white;background:#112f38;border:0;border-radius:8px;padding:11px 15px}dialog button{float:right}#note:not(:empty){padding:10px;background:#fff2c8;text-align:center}aside{display:none}h2{margin:0}@media(max-width:880px){aside{display:block;padding:16px;background:white}aside p{margin:6px 0 12px}aside button{margin:3px}main{border-top:4px solid #00796d}}
+</style></head><body>
+<div id="note" role="status"></div><aside></aside><main aria-label="Stablecoin monitoring report"></main>
+<dialog><button onclick="this.parentNode.close()">Close</button>
+<h2>What triggered the signal?</h2>
+<p>We compare the price of one USDT in USDC on four Solana venues. One basis point is 0.01%. A negative number means USDT traded below USDC. This ratio cannot identify which asset moved against the dollar.</p>
+<p><b>Shared spread.</b> At least three pools must close five basis points or more from parity on the same side for two consecutive five-minute buckets. A single qualifying close triggers a watch. Fewer than three valid pools means no decision. Empty or missing buckets are excluded.</p>
+<p><b>Venue exception.</b> For each pool, subtract the cross-pool median. Compare this residual to its median over the previous 36 buckets with at least 12 usable values. The threshold is four times the scaled median absolute deviation (1.4826 × MAD), with a 1.5 bp floor. A venue can behave normally while the entire market moves.</p>
+<p><b>Verification.</b> Both Solana mint addresses must match. The label 1/x means the quoted price was inverted. The latest USD cross divides CoinGecko’s USDT/USD by USDC/USD when both observations are at most five minutes old. It provides independent context and does not vote.</p>
+<p>Choose a time on the chart, then export the raw sample and decision. The source links return rolling feeds. The export preserves the actual inputs. Times are UTC. No transactions or predictions.</p>
+<a href="sample.json">Saved evidence</a> · <a href="https://api.coingecko.com/api/v3/simple/price?ids=usd-coin%2Ctether&amp;vs_currencies=usd&amp;include_last_updated_at=true&amp;precision=full">USD source</a> · <a href="https://www.coingecko.com/en/api">Data by CoinGecko API</a>
+</dialog><script type="module" src="ui.mjs"></script></body></html>
